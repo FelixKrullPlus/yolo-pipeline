@@ -28,11 +28,12 @@ def preprocess(img):
 def to_corners(box, width, height):
     """box：640×640 图上的 (中心x, 中心y, 宽, 高)。返回原图上的 (x1, y1, x2, y2)。"""
     cx, cy, w, h = box
-    # TODO 1：中心点 + 宽高 → 左上角 (x1, y1) 和右下角 (x2, y2)
-
-    # TODO 2：从 640×640 放大回原图。x 方向乘 width / 640，y 方向乘多少？
-
-    return x1, y1, x2, y2
+    # 从中心往两边各走一半，得到左上角和右下角。
+    x1, x2 = cx - w / 2, cx + w / 2
+    y1, y2 = cy - h / 2, cy + h / 2
+    # 从 640×640 换回原图大小。两个方向压缩的比例不同，要分开乘。
+    sx, sy = width / 640, height / 640
+    return x1 * sx, y1 * sy, x2 * sx, y2 * sy
 
 
 if __name__ == "__main__":
