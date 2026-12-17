@@ -1,0 +1,13 @@
+# 数据集说明：图片在哪、类别编号对应什么名字。标签在同级的 labels/ 里，ultralytics 会自动找。
+# 数据来源：Ultralytics African Wildlife，CC BY 4.0
+# https://github.com/ultralytics/assets/releases/download/v0.0.0/african-wildlife.zip
+path: data/african-wildlife
+train: images/train # 1027 张，用来训练
+val: images/val # 220 张，每轮训练完用来打分
+test: images/test # 216 张，最后才用
+
+names:
+  0: buffalo # 水牛
+  1: elephant # 大象
+  2: rhino # 犀牛
+  3: zebra # 斑马
