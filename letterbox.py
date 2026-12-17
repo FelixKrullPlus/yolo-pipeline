@@ -10,13 +10,11 @@ def letterbox(img, size=640):
     """
     height, width = img.shape[:2]
 
-    # TODO 1：缩放倍数。宽和高各有一个倍数：size / width、size / height。
-    # 两边都要放得进 size×size，应该取较大的还是较小的？
-    scale = ...
-
-    # TODO 2：缩小后的宽和高。像素个数必须是整数，用 round(...) 四舍五入。
-    new_w = ...
-    new_h = ...
+    # 宽和高用同一个倍数才不变形；取较小的，两边才都放得进去。
+    scale = min(size / width, size / height)
+    # 像素个数必须是整数，所以四舍五入。
+    new_w = round(width * scale)
+    new_h = round(height * scale)
 
     img = cv2.resize(img, (new_w, new_h))  # 注意 cv2 这里是（宽, 高）
 
