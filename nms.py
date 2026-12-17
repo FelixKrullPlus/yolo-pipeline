@@ -16,11 +16,9 @@ def nms(boxes, scores, threshold=0.5):
     keep = []
     while order:  # 列表不空就继续
         best = order[0]  # 剩下的框里，置信度最高的那个的编号
-        # TODO 1：把 best 放进 keep
-
-        # TODO 2：更新 order，只保留“不重复”的框。
-        # 从 order[1:]（除 best 以外的）里，挑出和 best 的 IoU <= threshold 的编号。
-        order = ...
+        keep.append(best)
+        # 只保留和 best 不重复的框，重复的就此丢掉。
+        order = [i for i in order[1:] if iou(boxes[i], boxes[best]) <= threshold]
 
     return keep
 
