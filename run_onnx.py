@@ -12,9 +12,14 @@ def preprocess(img):
     # 先直接压成 640×640，动物会有点变形；以后换成 letterbox。
     img = cv2.resize(img, (640, 640))
     # TODO 1：BGR 换成 RGB（把最后一维倒过来）
+    img = img[:,:,::-1]
     # TODO 2：(高, 宽, 通道) 换成 (通道, 高, 宽)
+    img = np.array(img)
+    img = np.transpose(img,(2,0,1))
     # TODO 3：换成 float32，再除以 255，变成 0–1 的小数
+    img = np.float32(img) / 255
     # TODO 4：最前面加一维，变成 (1, 3, 640, 640)
+    img = np.expand_dims(img,axis=[0])
     return np.ascontiguousarray(img)  # 在内存里排整齐，数值不变
 
 
