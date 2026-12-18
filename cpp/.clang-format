@@ -1,0 +1,3 @@
+# C/C++ 格式化风格（VS Code 里 Shift+Alt+F，由 clangd 读取）：LLVM 风格，缩进 4 格
+BasedOnStyle: LLVM
+IndentWidth: 4
