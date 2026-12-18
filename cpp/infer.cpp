@@ -3,7 +3,6 @@
 #include <cuda_runtime_api.h> // CUDA：管理显存、队列，函数名都以 cuda 开头
 
 #include <algorithm>
-#include <driver_types.h>
 #include <fstream>
 #include <iostream>
 #include <iterator>
