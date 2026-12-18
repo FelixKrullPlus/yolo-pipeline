@@ -11,7 +11,7 @@ set(TRT_ENV $ENV{HOME}/miniconda3/envs/trt)
 set(SITE ${TRT_ENV}/lib/python3.10/site-packages)
 
 # 每个程序都要同样的头文件和库，用循环写一遍就行
-foreach(name load_engine infer)
+foreach(name load_engine infer detect)
     add_executable(${name} ${name}.cpp)
     target_compile_options(${name} PRIVATE -Wall)
 
@@ -38,3 +38,6 @@ find_package(OpenCV REQUIRED)
 add_executable(preprocess preprocess.cpp)
 target_compile_options(preprocess PRIVATE -Wall)
 target_link_libraries(preprocess PRIVATE ${OpenCV_LIBS})
+
+# detect 两样都要：上面的循环已经链接了 TensorRT，这里再加上 OpenCV
+target_link_libraries(detect PRIVATE ${OpenCV_LIBS})
