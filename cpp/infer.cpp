@@ -73,9 +73,14 @@ int main() {
     // 6. 输出：显存 → 内存。
     // 参数是（目的地，来源），方向的名字是“来源 To 目的地”，顺序相反。
     cudaMemcpy(output.data(), output_gpu, output_bytes, cudaMemcpyDeviceToHost);
+
     // 7. 前 4 行是框的位置，从第 4 行起是 4 个类别的分数，找出最大的。
     std::cout << "最高置信度：" << *std::max_element(output.begin() + 4 * 8400, output.end())
               << "\n";
+
+    // 8. 把输出存下来，给 decode.cpp 用。
+    std::ofstream out_file("output.bin", std::ios::binary);
+    out_file.write(reinterpret_cast<const char *>(output.data()), output_bytes);
 
     cudaStreamDestroy(stream);
     cudaFree(input_gpu); // 相当于显存版的 free

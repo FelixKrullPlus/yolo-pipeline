@@ -27,6 +27,10 @@ foreach(name load_engine infer)
         ${SITE}/nvidia/cuda_runtime/lib/libcudart.so.12)
 endforeach()
 
+# 只处理 output.bin 里的数，什么库都不需要
+add_executable(decode decode.cpp)
+target_compile_options(decode PRIVATE -Wall)
+
 # preprocess 只处理图片，用 OpenCV，不需要 TensorRT
 find_package(OpenCV REQUIRED)
 add_executable(preprocess preprocess.cpp)
