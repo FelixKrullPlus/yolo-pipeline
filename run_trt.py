@@ -34,7 +34,7 @@ out_gpu = cp.empty((1, 8, 8400), dtype=cp.float32)  # 只占位置，里面的�
 
 # 5. 告诉 TensorRT 输入在哪、结果写到哪。.data.ptr 是这块显存的地址。
 context.set_tensor_address("images", x_gpu.data.ptr)
-# TODO：照上一行的写法，把输出 "output0" 的地址设成 out_gpu 的地址。
+# 输出也一样：把输出 "output0" 的地址设成 out_gpu 的地址。
 context.set_tensor_address("output0", out_gpu.data.ptr)
 # 6. 开始算。stream 是显卡的任务队列。
 #    async = 把任务放进队列就返回，不等它算完，所以要用 synchronize() 等。

@@ -33,7 +33,7 @@ config = builder.create_builder_config()
 # 5. 构建引擎：融合层，并在显卡上试跑不同的算法，所以比较慢。
 print("开始构建……")
 start = time.perf_counter()
-# TODO：调用 builder 的 build_serialized_network(网络, 选项)，结果存进 engine。
+# 调用 builder 的 build_serialized_network(网络, 选项)，结果存进 engine。
 # 它返回引擎的二进制数据，失败时返回 None。
 engine = builder.build_serialized_network(network, config)
 print(f"用时 {time.perf_counter() - start:.1f} 秒")
