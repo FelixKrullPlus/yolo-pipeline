@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
 project(yolo_trt CXX)
 
+# 没有指定构建类型时用 Release（-O3）。不开优化，前处理会慢十几倍
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # 给 clangd 用

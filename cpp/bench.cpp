@@ -40,8 +40,10 @@ int main() {
         if (i < 20) {
             continue; // 前 20 圈是预热，不记录
         }
-        // TODO：把三段用时分别放进 pre、infer、post。第一段已经写好。
+        // 每一段的用时 = 结束时间 - 开始时间
         pre.push_back(t1 - t0);
+        infer.push_back(t2 - t1);
+        post.push_back(t3 - t2);
     }
     if (infer.empty() || post.empty()) {
         std::cerr << "infer 和 post 还是空的，先完成 TODO\n";
