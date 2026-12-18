@@ -26,3 +26,9 @@ foreach(name load_engine infer)
         ${SITE}/tensorrt_libs/libnvinfer.so.10
         ${SITE}/nvidia/cuda_runtime/lib/libcudart.so.12)
 endforeach()
+
+# preprocess 只处理图片，用 OpenCV，不需要 TensorRT
+find_package(OpenCV REQUIRED)
+add_executable(preprocess preprocess.cpp)
+target_compile_options(preprocess PRIVATE -Wall)
+target_link_libraries(preprocess PRIVATE ${OpenCV_LIBS})
