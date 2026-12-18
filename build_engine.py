@@ -4,9 +4,9 @@ import time
 
 import tensorrt as trt  # pip 装的 tensorrt-cu12，不是 Python 自带的
 
-ONNX = "runs/wildlife/weights/best.onnx"
+ONNX = "runs/wildlife/weights/best_int8.onnx"
 #ENGINE = "runs/wildlife/weights/best.engine"
-ENGINE = "runs/wildlife/weights/best_fp16.engine"
+ENGINE = "runs/wildlife/weights/best_int8.engine"
 
 # Logger：负责打印信息。WARNING = 只打印警告和错误。
 logger = trt.Logger(trt.Logger.WARNING)
