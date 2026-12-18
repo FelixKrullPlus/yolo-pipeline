@@ -10,16 +10,19 @@ set(TRT_INCLUDE $ENV{HOME}/opt/tensorrt-10.13.3/include)
 set(TRT_ENV $ENV{HOME}/miniconda3/envs/trt)
 set(SITE ${TRT_ENV}/lib/python3.10/site-packages)
 
-add_executable(load_engine load_engine.cpp)
-target_compile_options(load_engine PRIVATE -Wall)
+# 每个程序都要同样的头文件和库，用循环写一遍就行
+foreach(name load_engine infer)
+    add_executable(${name} ${name}.cpp)
+    target_compile_options(${name} PRIVATE -Wall)
 
-# 头文件在哪。SYSTEM = 当成系统头文件，不显示它们自己的警告
-target_include_directories(load_engine SYSTEM PRIVATE
-    ${TRT_INCLUDE}
-    ${SITE}/nvidia/cuda_runtime/include
-    ${TRT_ENV}/targets/x86_64-linux/include)
+    # 头文件在哪。SYSTEM = 当成系统头文件，不显示它们自己的警告
+    target_include_directories(${name} SYSTEM PRIVATE
+        ${TRT_INCLUDE}
+        ${SITE}/nvidia/cuda_runtime/include
+        ${TRT_ENV}/targets/x86_64-linux/include)
 
-# 链接哪些库：TensorRT 和 CUDA
-target_link_libraries(load_engine PRIVATE
-    ${SITE}/tensorrt_libs/libnvinfer.so.10
-    ${SITE}/nvidia/cuda_runtime/lib/libcudart.so.12)
+    # 链接哪些库：TensorRT 和 CUDA
+    target_link_libraries(${name} PRIVATE
+        ${SITE}/tensorrt_libs/libnvinfer.so.10
+        ${SITE}/nvidia/cuda_runtime/lib/libcudart.so.12)
+endforeach()
