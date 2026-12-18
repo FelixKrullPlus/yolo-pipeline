@@ -1,12 +1,19 @@
-"""把 best.onnx 变成 TensorRT 引擎 best.engine。用 trt 环境运行。"""
+"""把 ONNX 变成 TensorRT 引擎。用 trt 环境运行。
 
+用法：python build_engine.py fp32（或 fp16、int8；int8 要先运行 quantize.py）
+"""
+
+import argparse
 import time
 
 import tensorrt as trt  # pip 装的 tensorrt-cu12，不是 Python 自带的
 
-ONNX = "runs/wildlife/weights/best_int8.onnx"
-#ENGINE = "runs/wildlife/weights/best.engine"
-ENGINE = "runs/wildlife/weights/best_int8.engine"
+WEIGHTS = "runs/wildlife/weights/"
+parser = argparse.ArgumentParser()
+parser.add_argument("kind", choices=["fp32", "fp16", "int8"])
+kind = parser.parse_args().kind
+ONNX = WEIGHTS + ("best_int8.onnx" if kind == "int8" else "best.onnx")
+ENGINE = WEIGHTS + ("best.engine" if kind == "fp32" else f"best_{kind}.engine")
 
 # Logger：负责打印信息。WARNING = 只打印警告和错误。
 logger = trt.Logger(trt.Logger.WARNING)
@@ -19,18 +26,21 @@ network = builder.create_network()
 
 # 3. OnnxParser：读 ONNX 的工具。parse() 把读到的每一层填进 network，
 #    成功返回 True，失败返回 False。失败时它不会抛异常，所以要自己检查。
-parser = trt.OnnxParser(network, logger)
+onnx_parser = trt.OnnxParser(network, logger)
 with open(ONNX, "rb") as f:  # rb = 按二进制读
-    ok = parser.parse(f.read())
+    ok = onnx_parser.parse(f.read())
 if not ok:
-    for i in range(parser.num_errors):
-        print(parser.get_error(i))
+    for i in range(onnx_parser.num_errors):
+        print(onnx_parser.get_error(i))
     raise SystemExit("读 ONNX 失败")
 print("network 里的层数：", network.num_layers)
 
-# 4. config：构建选项，相当于 g++ 的 -O2、-Wall。现在全用默认值。
+# 4. config：构建选项，相当于 g++ 的 -O2、-Wall。
 config = builder.create_builder_config()
-config.set_flag(trt.BuilderFlag.FP16)
+if kind != "fp32":
+    # 允许用小数计算的层改用 FP16。int8 时，没有量化的层也能因此变快。
+    config.set_flag(trt.BuilderFlag.FP16)
+
 # 5. 构建引擎：融合层，并在显卡上试跑不同的算法，所以比较慢。
 print("开始构建……")
 start = time.perf_counter()

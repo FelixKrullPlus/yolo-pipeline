@@ -1,13 +1,21 @@
-"""测 TensorRT 引擎算一张图要多久（只算网络，不含前后处理和搬数据）。用 trt 环境运行。"""
+"""测 TensorRT 引擎算一张图要多久（只算网络，不含前后处理和搬数据）。用 trt 环境运行。
 
+用法：python bench_trt.py fp32（或 fp16、int8）
+"""
+
+import argparse
 import time
 
 import cupy as cp
 import numpy as np
 import tensorrt as trt
 
-#ENGINE = "runs/wildlife/weights/best.engine"
-ENGINE = "runs/wildlife/weights/best_int8.engine"
+parser = argparse.ArgumentParser()
+parser.add_argument("kind", choices=["fp32", "fp16", "int8"])
+kind = parser.parse_args().kind
+name = "best.engine" if kind == "fp32" else f"best_{kind}.engine"
+ENGINE = "runs/wildlife/weights/" + name
+
 # 这一段和 run_trt.py 一样：读引擎、准备显存、设置地址。
 runtime = trt.Runtime(trt.Logger(trt.Logger.WARNING))
 with open(ENGINE, "rb") as f:

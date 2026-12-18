@@ -7,7 +7,6 @@ import tensorrt as trt
 
 from letterbox import letterbox
 
-#ENGINE = "runs/wildlife/weights/best.engine"
 ENGINE = "runs/wildlife/weights/best_fp16.engine"
 IMAGE = "data/african-wildlife/images/val/3 (234).jpg"
 
