@@ -6,8 +6,8 @@ import cupy as cp
 import numpy as np
 import tensorrt as trt
 
-ENGINE = "runs/wildlife/weights/best.engine"
-
+#ENGINE = "runs/wildlife/weights/best.engine"
+ENGINE = "runs/wildlife/weights/best_fp16.engine"
 # 这一段和 run_trt.py 一样：读引擎、准备显存、设置地址。
 runtime = trt.Runtime(trt.Logger(trt.Logger.WARNING))
 with open(ENGINE, "rb") as f:

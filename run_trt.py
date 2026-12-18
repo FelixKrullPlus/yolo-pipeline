@@ -7,7 +7,8 @@ import tensorrt as trt
 
 from letterbox import letterbox
 
-ENGINE = "runs/wildlife/weights/best.engine"
+#ENGINE = "runs/wildlife/weights/best.engine"
+ENGINE = "runs/wildlife/weights/best_fp16.engine"
 IMAGE = "data/african-wildlife/images/val/3 (234).jpg"
 
 # 1. 读引擎文件，交给 Runtime 还原成引擎。这里不用再构建，所以很快。

@@ -5,7 +5,8 @@ import time
 import tensorrt as trt  # pip 装的 tensorrt-cu12，不是 Python 自带的
 
 ONNX = "runs/wildlife/weights/best.onnx"
-ENGINE = "runs/wildlife/weights/best.engine"
+#ENGINE = "runs/wildlife/weights/best.engine"
+ENGINE = "runs/wildlife/weights/best_fp16.engine"
 
 # Logger：负责打印信息。WARNING = 只打印警告和错误。
 logger = trt.Logger(trt.Logger.WARNING)
@@ -29,7 +30,7 @@ print("network 里的层数：", network.num_layers)
 
 # 4. config：构建选项，相当于 g++ 的 -O2、-Wall。现在全用默认值。
 config = builder.create_builder_config()
-
+config.set_flag(trt.BuilderFlag.FP16)
 # 5. 构建引擎：融合层，并在显卡上试跑不同的算法，所以比较慢。
 print("开始构建……")
 start = time.perf_counter()
